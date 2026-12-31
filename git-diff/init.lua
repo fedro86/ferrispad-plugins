@@ -1,7 +1,7 @@
--- Git Diff Plugin for FerrisPad v1.1.0
+-- Git Diff Plugin for FerrisPad v1.2.0
 local M = {
     name = "git-diff",
-    version = "1.1.0",
+    version = "1.2.0",
     description = "Show git diff in a split view with revert capability"
 }
 
@@ -103,15 +103,28 @@ function M.on_menu_action(api, action, path, content)
         return { status_message = { level = "warning", text = "[Git Diff] Cannot read HEAD version (initial commit?)" } }
     end
 
+    -- With only a part of the file open (its tail, or some lines), compare it
+    -- with the same part at HEAD. FerrisPad before 1.0.0 has no part_of.
+    local head_shown, part = head_content, nil
+    if api.part_of then
+        head_shown, part = api:part_of(head_content)
+    end
+    if not head_shown then
+        -- Short, for a narrow window: FerrisPad puts "Git Diff: " before it.
+        return { status_message = { level = "warning", text = "Not compared: only a part is open" } }
+    end
+
     -- Compare: if identical, no diff to show
-    if head_content == content then
-        return { status_message = { level = "info", text = "[Git Diff] No changes from HEAD" } }
+    if head_shown == content then
+        local where = part and " in this part of the file" or ""
+        return { status_message = { level = "info", text = "[Git Diff] No changes from HEAD" .. where } }
     end
 
     -- Compute aligned diff with intraline highlights via Rust API
-    local diff = api:diff_text(head_content, content)
+    local diff = api:diff_text(head_shown, content)
 
-    -- Cache HEAD content for revert action (original, not aligned)
+    -- Cache the whole HEAD content for the revert action (original, not
+    -- aligned): FerrisPad takes the open part from it.
     head_cache[path] = head_content
 
     -- Get filename for labels
@@ -119,6 +132,7 @@ function M.on_menu_action(api, action, path, content)
 
     -- Read display mode from plugin config
     local display_mode = api:get_config("display_mode") or "panel"
+    local suffix = part and " (" .. part .. ")" or ""
 
     return {
         split_view = {
@@ -126,13 +140,13 @@ function M.on_menu_action(api, action, path, content)
             title = "Git Diff: " .. filename,
             left = {
                 content = diff.left_content,
-                label = "HEAD",
+                label = "HEAD" .. suffix,
                 line_numbers = true,
                 highlights = diff.left_highlights,
             },
             right = {
                 content = diff.right_content,
-                label = "Working Copy",
+                label = "Working Copy" .. suffix,
                 line_numbers = true,
                 highlights = diff.right_highlights,
             },

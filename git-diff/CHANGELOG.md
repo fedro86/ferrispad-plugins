@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.2.0] - Unreleased
+
+### Fixed
+
+- With only a part of the file open (its tail, or some lines), the diff compares that part with the same part at HEAD, and says which part it is. Before, the rest of the file was shown as removed. When the rest of the file is not the same as at HEAD, line ends included, a message says that nothing was compared: open the whole file then (needs FerrisPad 1.0.0; with an older one nothing changes)
+
 ## [1.1.0] - 2026-03-03
 
 ### Added
