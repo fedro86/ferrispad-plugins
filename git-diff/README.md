@@ -32,7 +32,7 @@ Show git diffs in a side-by-side split view with revert capability.
 | Untracked file | Info toast |
 | Binary file | Warning toast |
 | No changes from HEAD | Info toast |
-| Only a part of the file is open | The diff of that part, or a warning toast when the rest of the file differs from HEAD |
+| Only a part of the file is open | The diff of that part, or a warning toast when the rest of the file is not the same as at HEAD, line ends included: open the whole file then |
 | Initial commit (no HEAD) | Warning toast |
 
 ## Version

@@ -110,7 +110,8 @@ function M.on_menu_action(api, action, path, content)
         head_shown, part = api:part_of(head_content)
     end
     if not head_shown then
-        return { status_message = { level = "warning", text = "[Git Diff] Only a part of the file is open (" .. part .. "), and the rest differs from HEAD: open the whole file" } }
+        -- Short, for a narrow window: FerrisPad puts "Git Diff: " before it.
+        return { status_message = { level = "warning", text = "Not compared: only a part is open" } }
     end
 
     -- Compare: if identical, no diff to show
