@@ -12,7 +12,7 @@ These plugins are hosted in this repository, signed, and verified by FerrisPad.
 | [rust-lint](rust-lint/) | 1.5.0 | Rust linting with clippy and cargo build (individual toggles) |
 | [file-explorer](file-explorer/) | 0.6.0 | File explorer tree view with context menus and file management |
 | [yaml-json-viewer](yaml-json-viewer/) | 1.0.1 | Tree viewer for YAML and JSON files with search and copy actions |
-| [git-diff](git-diff/) | 1.1.0 | Show git diff in a split view with revert capability |
+| [git-diff](git-diff/) | 1.2.0 | Show git diff in a split view with revert capability |
 
 ## Community Plugins
 
